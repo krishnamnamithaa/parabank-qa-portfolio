@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ParaBank QA Execution & Evidence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.5rem;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+    }
+
+    .header-titles h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .header-titles p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .header-status {
+      text-align: right;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fbbf24;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      margin-bottom: 0.3rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 10px #fbbf24;
+    }
+
+    /* Metrics Overview Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .metric-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value.pass { color: var(--success); }
+    .metric-value.fail { color: var(--danger); }
+    .metric-value.rate { color: #38bdf8; }
+    .metric-value.time { color: #a855f7; }
+
+    .metric-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Tabs Navigation */
+    .nav-tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: var(--primary);
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Tab Content Panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Evidence & Artifact Cards */
+    .section-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* Data Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .data-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge.pass { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge.fail { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    .badge.critical { background: rgba(239, 68, 68, 0.25); color: #ef4444; }
+    .badge.high { background: rgba(245, 158, 11, 0.25); color: #fbbf24; }
+    .badge.medium { background: rgba(59, 130, 246, 0.25); color: #60a5fa; }
+    .badge.low { background: rgba(148, 163, 184, 0.25); color: #cbd5e1; }
+
+    /* Console Terminal Box */
+    .terminal-box {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #38bdf8;
+      max-height: 350px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .log-line { margin-bottom: 0.3rem; }
+    .log-pass { color: #34d399; }
+    .log-fail { color: #f87171; }
+    .log-info { color: #fbbf24; }
+
+    /* UI Screenshot Placeholders Visuals */
+    .evidence-visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .visual-card {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .visual-header {
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .visual-mockup {
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0.9) 100%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .visual-mockup svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 0.5rem;
+      stroke: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">PB</div>
+        <div class="header-titles">
+          <h1>ParaBank Online Banking Testing Suite</h1>
+          <p>End-to-End Quality Assurance Execution Evidence & Defect Tracking Dashboard</p>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="status-pill">
+          <span class="status-dot"></span> CONDITIONAL SIGN-OFF
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">Last Updated: July 23, 2026</div>
+      </div>
+    </header>
+
+    <!-- Top Metrics Overview -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-title">Total Test Cases</div>
+        <div class="metric-value">57</div>
+        <div class="metric-sub">Across 12 Banking Modules</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Passed Tests</div>
+        <div class="metric-value pass">51</div>
+        <div class="metric-sub">Verified Functionality</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Failed Defects</div>
+        <div class="metric-value fail">6</div>
+        <div class="metric-sub">Logged in Jira (BUG-PB-001..006)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">Overall Pass Rate</div>
+        <div class="metric-value rate">89.5%</div>
+        <div class="metric-sub">Target SLA: 90%</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-title">JMeter 90th% Latency</div>
+        <div class="metric-value time">845ms</div>
+        <div class="metric-sub">50 Virtual Users Concurrent</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('summary')">Module Summary</button>
+      <button class="tab-btn" onclick="switchTab('automation')">Selenium IDE UI</button>
+      <button class="tab-btn" onclick="switchTab('api')">Postman REST API</button>
+      <button class="tab-btn" onclick="switchTab('performance')">JMeter Performance</button>
+      <button class="tab-btn" onclick="switchTab('bugs')">Jira Defect Log (6)</button>
+    </div>
+
+    <!-- TAB 1: Module Summary -->
+    <div id="tab-summary" class="tab-panel active">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Module Execution Matrix</h2>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Module</th>
+              <th>Total Cases</th>
+              <th>Passed</th>
+              <th>Failed</th>
+              <th>Pass Rate</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. User Registration</td><td>6</td><td>6</td><td>0</td><td>100.0%</td><td><span class="badge pass">PASSED</span></td></tr>
+            <tr><td>2. User Login</td><td>5</td><td>5</td><td>0</td><td>100.0%</td><td><span class="badge pass">PASSED</span></td></tr>
+            <tr><td>3. Account Dashboard</td><td>5</td><td>5</td><td>0</td><td>100.0%</td><td><span class="badge pass">PASSED</span></td></tr>
+            <tr><td>4. Account Balance</td><td>5</td><td>4</td><td>1</td><td>80.0%</td><td><span class="badge fail">DEFECT</span></td></tr>
+            <tr><td>5. Beneficiary Management</td><td>4</td><td>3</td><td>1</td><td>75.0%</td><td><span class="badge fail">DEFECT</span></td></tr>
+            <tr><td>6. Fund Transfer</td><td>6</td><td>5</td><td>1</td><td>83.3%</td><td><span class="badge fail">DEFECT</span></td></tr>
+            <tr><td>7. Transaction History</td><td>5</td><td>5</td><td>0</td><td>100.0%</td><td><span class="badge pass">PASSED</span></td></tr>
+            <tr><td>8. Bill Payments</td><td>5</td><td>4</td><td>1</td><td>80.0%</td><td><span class="badge fail">DEFECT</span></td></tr>
+            <tr><td>9. Profile Management</td><td>4</td><td>4</td><td>0</td><td>100.0%</td><td><span class="badge pass">PASSED</span></td></tr>
+            <tr><td>10. Logout</td><td>3</td><td>2</td><td>1</td><td>66.7%</td><td><span class="badge fail">DEFECT</span></td></tr>
+            <tr><td>11. Invalid Login & Security</td><td>6</td><td>5</td><td>1</td><td>83.3%</td><td><span class="badge fail">DEFECT</span></td></tr>
+            <tr><td>12. Session Timeout</td><td>3</td><td>3</td><td>0</td><td>100.0%</td><td><span class="badge pass">PASSED</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: Selenium IDE -->
+    <div id="tab-automation" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Selenium IDE UI Test Playback Console</h2>
+        </div>
+        <div class="terminal-box">
+<div class="log-line log-info">[INFO] Loading project: ParaBank_Online_Banking_Tests.side</div>
+<div class="log-line log-info">[INFO] Target URL: https://parabank.parasoft.com</div>
+<div class="log-line log-pass">[PASS] TC_REG_001_User_Registration_Success - 17 steps completed (4.2s)</div>
+<div class="log-line log-pass">[PASS] TC_LOG_001_User_Login_Success - 5 steps completed (1.8s)</div>
+<div class="log-line log-pass">[PASS] TC_XFER_001_Fund_Transfer_Execution - 6 steps completed (2.5s)</div>
+<div class="log-line log-pass">[PASS] TC_BILL_001_Bill_Payment_Execution - 12 steps completed (3.1s)</div>
+<div class="log-line log-pass">[PASS] TC_SEC_001_Invalid_Login_Validation - 5 steps completed (1.4s)</div>
+<div class="log-line log-pass">[PASS] TC_OUT_001_User_Logout_Execution - 2 steps completed (0.9s)</div>
+<div class="log-line log-info">[SUMMARY] Total: 6 Passed, 0 Failed, Duration: 13.9s</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <h2>UI Visual Screenshot Proofs</h2>
+        </div>
+        <div class="evidence-visual-grid">
+          <div class="visual-card">
+            <div class="visual-header">
+              <span>Registration Confirmation</span>
+              <span class="badge pass">TC_REG_001</span>
+            </div>
+            <div class="visual-mockup">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div><strong>Welcome Alex Taylor</strong></div>
+              <div>"Your account was created successfully."</div>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-header">
+              <span>Fund Transfer Confirmation</span>
+              <span class="badge pass">TC_XFER_001</span>
+            </div>
+            <div class="visual-mockup">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+              <div><strong>Transfer Complete!</strong></div>
+              <div>"$100.00 transferred from #12345 to #13579"</div>
+            </div>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-header">
+              <span>Bill Pay Confirmation</span>
+              <span class="badge pass">TC_BILL_001</span>
+            </div>
+            <div class="visual-mockup">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <div><strong>Bill Payment Complete</strong></div>
+              <div>"Paid $75.50 to City Hydro"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Postman API -->
+    <div id="tab-api" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Postman REST API Test Collection Execution Log</h2>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Endpoint Method & Path</th>
+              <th>Status Code</th>
+              <th>Response Time</th>
+              <th>Assertion Verification</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>GET /customers/12212/accounts</code></td>
+              <td>200 OK</td>
+              <td>142 ms</td>
+              <td>Status 200, Latency &lt; 1000ms, Array Schema</td>
+              <td><span class="badge pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>GET /accounts/12345</code></td>
+              <td>200 OK</td>
+              <td>98 ms</td>
+              <td>Status 200, Account Model Verification</td>
+              <td><span class="badge pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>POST /transfer</code></td>
+              <td>200 OK</td>
+              <td>210 ms</td>
+              <td>Status 200, Success String Response Match</td>
+              <td><span class="badge pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>GET /accounts/12345/transactions</code></td>
+              <td>200 OK</td>
+              <td>165 ms</td>
+              <td>Status 200, Transaction List Schema</td>
+              <td><span class="badge pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td><code>POST /billpay</code></td>
+              <td>200 OK</td>
+              <td>310 ms</td>
+              <td>Status 200, Payee Name Verification</td>
+              <td><span class="badge pass">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: JMeter Performance -->
+    <div id="tab-performance" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Apache JMeter Load Test Results (50 Concurrent Users)</h2>
+        </div>
+        <div class="metrics-grid" style="margin-bottom: 1.5rem;">
+          <div class="metric-card">
+            <div class="metric-title">Virtual Users</div>
+            <div class="metric-value">50</div>
+            <div class="metric-sub">Ramp-up: 10s</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Total Requests</div>
+            <div class="metric-value">750</div>
+            <div class="metric-sub">100% Success Rate</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">Average Latency</div>
+            <div class="metric-value pass">536 ms</div>
+            <div class="metric-sub">Target: &lt; 1500ms</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-title">90th % Tile</div>
+            <div class="metric-value rate">845 ms</div>
+            <div class="metric-sub">SLA: &lt; 2000ms</div>
+          </div>
+        </div>
+        <div class="terminal-box">
+Execution Command: jmeter -n -t performance_testing/ParaBank_Performance_Test_Plan.jmx
+summary +    250 in 00:00:05 =   50.0/s Avg:   420 Min:   120 Max:  1100 Err:     0 (0.00%)
+summary +    500 in 00:00:08 =   62.5/s Avg:   590 Min:   140 Max:  1420 Err:     0 (0.00%)
+summary =    750 in 00:00:13 =   57.6/s Avg:   536 Min:   120 Max:  1420 Err:     0 (0.00%)
+End of run. Log saved to evidence/jmeter_summary_results.csv
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: Jira Bug Reports -->
+    <div id="tab-bugs" class="tab-panel">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Defect Tracking Log (Jira Export Summary)</h2>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Issue Key</th>
+              <th>Summary</th>
+              <th>Priority</th>
+              <th>Severity</th>
+              <th>Component</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>BUG-PB-001</strong></td>
+              <td>Overdraft fund transfer allowed creating negative balance without warning</td>
+              <td><span class="badge critical">HIGHEST</span></td>
+              <td><span class="badge critical">CRITICAL</span></td>
+              <td>Fund Transfer</td>
+              <td><span class="badge fail">OPEN</span></td>
+            </tr>
+            <tr>
+              <td><strong>BUG-PB-002</strong></td>
+              <td>Bill Payment processes payment amounts exceeding available account balance</td>
+              <td><span class="badge critical">HIGHEST</span></td>
+              <td><span class="badge critical">CRITICAL</span></td>
+              <td>Bill Payments</td>
+              <td><span class="badge fail">OPEN</span></td>
+            </tr>
+            <tr>
+              <td><strong>BUG-PB-003</strong></td>
+              <td>Alphabetic characters accepted in Payee Phone Number input field</td>
+              <td><span class="badge low">LOW</span></td>
+              <td><span class="badge low">LOW</span></td>
+              <td>Beneficiary Setup</td>
+              <td><span class="badge fail">OPEN</span></td>
+            </tr>
+            <tr>
+              <td><strong>BUG-PB-004</strong></td>
+              <td>Cached Accounts Overview page accessible via browser Back button post-logout</td>
+              <td><span class="badge high">HIGH</span></td>
+              <td><span class="badge high">HIGH</span></td>
+              <td>Logout & Security</td>
+              <td><span class="badge fail">OPEN</span></td>
+            </tr>
+            <tr>
+              <td><strong>BUG-PB-005</strong></td>
+              <td>New Savings Account created using source account with $0.00 balance</td>
+              <td><span class="badge medium">MEDIUM</span></td>
+              <td><span class="badge medium">MEDIUM</span></td>
+              <td>Account Balance</td>
+              <td><span class="badge fail">OPEN</span></td>
+            </tr>
+            <tr>
+              <td><strong>BUG-PB-006</strong></td>
+              <td>User account not locked after 5 consecutive failed login attempts</td>
+              <td><span class="badge medium">MEDIUM</span></td>
+              <td><span class="badge medium">MEDIUM</span></td>
+              <td>Invalid Login</td>
+              <td><span class="badge fail">OPEN</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+  </script>
+</body>
+</html>

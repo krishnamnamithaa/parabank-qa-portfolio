@@ -1,0 +1,444 @@
+{
+  "id": "a9b8c7d6-e5f4-4a3b-8c2d-1e0f9a8b7c6d",
+  "version": "2.0",
+  "name": "ParaBank_Online_Banking_Tests",
+  "url": "https://parabank.parasoft.com",
+  "tests": [
+    {
+      "id": "11111111-2222-3333-4444-555555555555",
+      "name": "TC_REG_001_User_Registration_Success",
+      "commands": [
+        {
+          "id": "c01",
+          "comment": "Open ParaBank Home Page",
+          "command": "open",
+          "target": "/parabank/index.htm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c02",
+          "comment": "Set Window Size",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c03",
+          "comment": "Click Register link",
+          "command": "click",
+          "target": "linkText=Register",
+          "targets": [
+            ["linkText=Register", "linkText"],
+            ["xpath=//a[contains(text(),'Register')]", "xpath:link"]
+          ],
+          "value": ""
+        },
+        {
+          "id": "c04",
+          "comment": "Verify Registration Form Header",
+          "command": "assertText",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Signing up is easy!"
+        },
+        {
+          "id": "c05",
+          "comment": "Type First Name",
+          "command": "type",
+          "target": "id=customer.firstName",
+          "targets": [["id=customer.firstName", "id"]],
+          "value": "Alex"
+        },
+        {
+          "id": "c06",
+          "comment": "Type Last Name",
+          "command": "type",
+          "target": "id=customer.lastName",
+          "targets": [["id=customer.lastName", "id"]],
+          "value": "Taylor"
+        },
+        {
+          "id": "c07",
+          "comment": "Type Address",
+          "command": "type",
+          "target": "id=customer.address.street",
+          "targets": [["id=customer.address.street", "id"]],
+          "value": "100 Financial Way"
+        },
+        {
+          "id": "c08",
+          "comment": "Type City",
+          "command": "type",
+          "target": "id=customer.address.city",
+          "targets": [["id=customer.address.city", "id"]],
+          "value": "New York"
+        },
+        {
+          "id": "c09",
+          "comment": "Type State",
+          "command": "type",
+          "target": "id=customer.address.state",
+          "targets": [["id=customer.address.state", "id"]],
+          "value": "NY"
+        },
+        {
+          "id": "c10",
+          "comment": "Type Zip Code",
+          "command": "type",
+          "target": "id=customer.address.zipCode",
+          "targets": [["id=customer.address.zipCode", "id"]],
+          "value": "10001"
+        },
+        {
+          "id": "c11",
+          "comment": "Type Phone Number",
+          "command": "type",
+          "target": "id=customer.phoneNumber",
+          "targets": [["id=customer.phoneNumber", "id"]],
+          "value": "5551234567"
+        },
+        {
+          "id": "c12",
+          "comment": "Type SSN",
+          "command": "type",
+          "target": "id=customer.ssn",
+          "targets": [["id=customer.ssn", "id"]],
+          "value": "123-45-6789"
+        },
+        {
+          "id": "c13",
+          "comment": "Type Username",
+          "command": "type",
+          "target": "id=customer.username",
+          "targets": [["id=customer.username", "id"]],
+          "value": "qa_user_2026"
+        },
+        {
+          "id": "c14",
+          "comment": "Type Password",
+          "command": "type",
+          "target": "id=customer.password",
+          "targets": [["id=customer.password", "id"]],
+          "value": "Password@123"
+        },
+        {
+          "id": "c15",
+          "comment": "Type Confirm Password",
+          "command": "type",
+          "target": "id=repeatedPassword",
+          "targets": [["id=repeatedPassword", "id"]],
+          "value": "Password@123"
+        },
+        {
+          "id": "c16",
+          "comment": "Click Register Submit Button",
+          "command": "click",
+          "target": "css=input[value='Register']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c17",
+          "comment": "Verify Account Creation Confirmation",
+          "command": "assertText",
+          "target": "css=#rightPanel > p",
+          "targets": [],
+          "value": "Your account was created successfully. You are now logged in."
+        }
+      ]
+    },
+    {
+      "id": "22222222-3333-4444-5555-666666666666",
+      "name": "TC_LOG_001_User_Login_Success",
+      "commands": [
+        {
+          "id": "l01",
+          "comment": "Open ParaBank Home Page",
+          "command": "open",
+          "target": "/parabank/index.htm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "l02",
+          "comment": "Enter Username",
+          "command": "type",
+          "target": "name=username",
+          "targets": [["name=username", "name"]],
+          "value": "john"
+        },
+        {
+          "id": "l03",
+          "comment": "Enter Password",
+          "command": "type",
+          "target": "name=password",
+          "targets": [["name=password", "name"]],
+          "value": "demo"
+        },
+        {
+          "id": "l04",
+          "comment": "Click Log In Button",
+          "command": "click",
+          "target": "css=input[value='Log In']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "l05",
+          "comment": "Verify Accounts Overview Header",
+          "command": "assertText",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Accounts Overview"
+        }
+      ]
+    },
+    {
+      "id": "33333333-4444-5555-6666-777777777777",
+      "name": "TC_XFER_001_Fund_Transfer_Execution",
+      "commands": [
+        {
+          "id": "t01",
+          "comment": "Click Transfer Funds link",
+          "command": "click",
+          "target": "linkText=Transfer Funds",
+          "targets": [["linkText=Transfer Funds", "linkText"]],
+          "value": ""
+        },
+        {
+          "id": "t02",
+          "comment": "Enter Transfer Amount",
+          "command": "type",
+          "target": "id=amount",
+          "targets": [["id=amount", "id"]],
+          "value": "100"
+        },
+        {
+          "id": "t03",
+          "comment": "Select From Account",
+          "command": "select",
+          "target": "id=fromAccountId",
+          "targets": [],
+          "value": "index=0"
+        },
+        {
+          "id": "t04",
+          "comment": "Select To Account",
+          "command": "select",
+          "target": "id=toAccountId",
+          "targets": [],
+          "value": "index=1"
+        },
+        {
+          "id": "t05",
+          "comment": "Click Transfer Button",
+          "command": "click",
+          "target": "css=input[value='Transfer']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "t06",
+          "comment": "Verify Transfer Complete Title",
+          "command": "assertText",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Transfer Complete!"
+        }
+      ]
+    },
+    {
+      "id": "44444444-5555-6666-7777-888888888888",
+      "name": "TC_BILL_001_Bill_Payment_Execution",
+      "commands": [
+        {
+          "id": "b01",
+          "comment": "Click Bill Pay link",
+          "command": "click",
+          "target": "linkText=Bill Pay",
+          "targets": [["linkText=Bill Pay", "linkText"]],
+          "value": ""
+        },
+        {
+          "id": "b02",
+          "comment": "Type Payee Name",
+          "command": "type",
+          "target": "name=payee.name",
+          "targets": [],
+          "value": "City Hydro"
+        },
+        {
+          "id": "b03",
+          "comment": "Type Street",
+          "command": "type",
+          "target": "name=payee.address.street",
+          "targets": [],
+          "value": "100 Water St"
+        },
+        {
+          "id": "b04",
+          "comment": "Type City",
+          "command": "type",
+          "target": "name=payee.address.city",
+          "targets": [],
+          "value": "Metropolis"
+        },
+        {
+          "id": "b05",
+          "comment": "Type State",
+          "command": "type",
+          "target": "name=payee.address.state",
+          "targets": [],
+          "value": "NY"
+        },
+        {
+          "id": "b06",
+          "comment": "Type Zip Code",
+          "command": "type",
+          "target": "name=payee.address.zipCode",
+          "targets": [],
+          "value": "10001"
+        },
+        {
+          "id": "b07",
+          "comment": "Type Phone Number",
+          "command": "type",
+          "target": "name=payee.phoneNumber",
+          "targets": [],
+          "value": "5550199"
+        },
+        {
+          "id": "b08",
+          "comment": "Type Account Number",
+          "command": "type",
+          "target": "name=payee.accountNumber",
+          "targets": [],
+          "value": "98765"
+        },
+        {
+          "id": "b09",
+          "comment": "Type Verify Account Number",
+          "command": "type",
+          "target": "name=verifyAccount",
+          "targets": [],
+          "value": "98765"
+        },
+        {
+          "id": "b10",
+          "comment": "Type Amount",
+          "command": "type",
+          "target": "name=amount",
+          "targets": [],
+          "value": "75.50"
+        },
+        {
+          "id": "b11",
+          "comment": "Click Send Payment",
+          "command": "click",
+          "target": "css=input[value='Send Payment']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b12",
+          "comment": "Verify Bill Pay Complete",
+          "command": "assertText",
+          "target": "css=.title",
+          "targets": [],
+          "value": "Bill Payment Complete"
+        }
+      ]
+    },
+    {
+      "id": "55555555-6666-7777-8888-999999999999",
+      "name": "TC_SEC_001_Invalid_Login_Validation",
+      "commands": [
+        {
+          "id": "i01",
+          "comment": "Open Index Page",
+          "command": "open",
+          "target": "/parabank/index.htm",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "i02",
+          "comment": "Enter Invalid Username",
+          "command": "type",
+          "target": "name=username",
+          "targets": [],
+          "value": "invalid_user_99"
+        },
+        {
+          "id": "i03",
+          "comment": "Enter Invalid Password",
+          "command": "type",
+          "target": "name=password",
+          "targets": [],
+          "value": "wrong_password"
+        },
+        {
+          "id": "i04",
+          "comment": "Click Log In Button",
+          "command": "click",
+          "target": "css=input[value='Log In']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "i05",
+          "comment": "Verify Error Message Displayed",
+          "command": "assertText",
+          "target": "css=.error",
+          "targets": [],
+          "value": "The username and password could not be verified."
+        }
+      ]
+    },
+    {
+      "id": "66666666-7777-8888-9999-000000000000",
+      "name": "TC_OUT_001_User_Logout_Execution",
+      "commands": [
+        {
+          "id": "o01",
+          "comment": "Click Log Out link",
+          "command": "click",
+          "target": "linkText=Log Out",
+          "targets": [["linkText=Log Out", "linkText"]],
+          "value": ""
+        },
+        {
+          "id": "o02",
+          "comment": "Verify Customer Login header rendered",
+          "command": "assertText",
+          "target": "css=#leftPanel > h2",
+          "targets": [],
+          "value": "Customer Login"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "s1111111-2222-3333-4444-555555555555",
+      "name": "ParaBank_Regression_Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "11111111-2222-3333-4444-555555555555",
+        "22222222-3333-4444-5555-666666666666",
+        "33333333-4444-5555-6666-777777777777",
+        "44444444-5555-6666-7777-888888888888",
+        "55555555-6666-7777-8888-999999999999",
+        "66666666-7777-8888-9999-000000000000"
+      ]
+    }
+  ],
+  "urls": [
+    "https://parabank.parasoft.com"
+  ],
+  "plugins": []
+}

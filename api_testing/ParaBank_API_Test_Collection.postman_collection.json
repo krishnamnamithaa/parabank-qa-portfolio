@@ -1,0 +1,243 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+    "name": "ParaBank Online Banking API Test Suite",
+    "description": "Complete REST API Test Collection for ParaBank Demo Banking System including authentication, account details, fund transfer, bill payments, and transaction history.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Customer Accounts",
+      "item": [
+        {
+          "name": "Get Customer Accounts List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/services/bank/customers/{{customerId}}/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["services", "bank", "customers", "{{customerId}}", "accounts"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response time is under 1000ms', function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+                  "});",
+                  "",
+                  "pm.test('Response returns valid accounts array', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    if(jsonData.length > 0) {",
+                  "        pm.expect(jsonData[0]).to.have.property('id');",
+                  "        pm.expect(jsonData[0]).to.have.property('balance');",
+                  "        pm.environment.set('sourceAccountId', jsonData[0].id);",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Account Details By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/services/bank/accounts/{{accountId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["services", "bank", "accounts", "{{accountId}}"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Account JSON schema verification', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.eql(parseInt(pm.environment.get('accountId')));",
+                  "    pm.expect(jsonData).to.have.property('type');",
+                  "    pm.expect(jsonData).to.have.property('balance');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Financial Transactions",
+      "item": [
+        {
+          "name": "Execute Fund Transfer API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "text/plain"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/services/bank/transfer?fromAccountId={{accountId}}&toAccountId={{targetAccountId}}&amount=50.00",
+              "host": ["{{baseUrl}}"],
+              "path": ["services", "bank", "transfer"],
+              "query": [
+                {
+                  "key": "fromAccountId",
+                  "value": "{{accountId}}"
+                },
+                {
+                  "key": "toAccountId",
+                  "value": "{{targetAccountId}}"
+                },
+                {
+                  "key": "amount",
+                  "value": "50.00"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Transfer confirmation message received', function () {",
+                  "    var responseText = pm.response.text();",
+                  "    pm.expect(responseText).to.include('Successfully transferred $50.00');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Account Transactions History",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/services/bank/accounts/{{accountId}}/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["services", "bank", "accounts", "{{accountId}}", "transactions"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Transactions array returned', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bill Payments API",
+      "item": [
+        {
+          "name": "Execute Bill Payment API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"City Hydro Electric\",\n  \"address\": {\n    \"street\": \"100 Power St\",\n    \"city\": \"Metropolis\",\n    \"state\": \"NY\",\n    \"zipCode\": \"10001\"\n  },\n  \"phoneNumber\": \"5550199\",\n  \"accountNumber\": 98765\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/services/bank/billpay?accountId={{accountId}}&amount=75.50",
+              "host": ["{{baseUrl}}"],
+              "path": ["services", "bank", "billpay"],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "{{accountId}}"
+                },
+                {
+                  "key": "amount",
+                  "value": "75.50"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Bill Pay response contains payee name', function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.payeeName).to.eql('City Hydro Electric');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

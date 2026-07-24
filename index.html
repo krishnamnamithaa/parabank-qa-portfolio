@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexBank | Premium Digital Online Banking</title>
+  <meta name="description" content="ApexBank Next-Generation Retail Online Banking Platform - Software Quality Assurance Demo Application">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Global Modals Container -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="closeActiveModal(event)">
+    <div id="modalContainer" class="modal-box" onclick="event.stopPropagation()">
+      <!-- Modal Content Rendered Dynamically -->
+    </div>
+  </div>
+
+  <!-- App Wrapper -->
+  <div class="app-layout">
+
+    <!-- Top Header Bar -->
+    <header class="navbar">
+      <div class="nav-left">
+        <button class="menu-toggle-btn" id="mobileMenuBtn" onclick="toggleMobileSidebar()" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <a href="#" class="brand-logo" onclick="navigateToLanding(); return false;">
+          <div class="logo-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <span class="logo-text">Apex<span>Bank</span></span>
+          <span class="sandbox-badge">QA DEMO SUT</span>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <!-- Theme Toggle Switch -->
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme">
+          <span class="theme-icon sun-icon">☀️</span>
+          <span class="theme-icon moon-icon">🌙</span>
+        </button>
+
+        <!-- Authenticated Profile Header -->
+        <div id="headerAuthSection" class="header-auth hidden">
+          <div class="user-avatar" id="headerAvatar">JD</div>
+          <div class="user-info-text">
+            <div class="user-name" id="headerUserName">John Doe</div>
+            <div class="user-role">Premium Checking</div>
+          </div>
+          <button class="btn btn-outline-sm btn-logout" onclick="confirmLogout()">Log Out</button>
+        </div>
+
+        <!-- Guest Nav Header -->
+        <div id="headerGuestSection" class="header-guest">
+          <button class="btn btn-ghost-sm" onclick="switchView('view-login')">Sign In</button>
+          <button class="btn btn-primary-sm" onclick="switchView('view-register')">Open Account</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-body">
+
+      <!-- Sidebar Navigation (Authenticated Views) -->
+      <aside class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-header">
+          <span class="sidebar-label">PORTAL NAVIGATION</span>
+        </div>
+        <nav class="sidebar-menu">
+          <button class="sidebar-link active" data-view="view-dashboard" onclick="switchView('view-dashboard')">
+            <span class="sidebar-icon">📊</span> Dashboard
+          </button>
+          <button class="sidebar-link" data-view="view-accounts" onclick="switchView('view-accounts')">
+            <span class="sidebar-icon">💳</span> My Accounts
+          </button>
+          <button class="sidebar-link" data-view="view-transfer" onclick="switchView('view-transfer')">
+            <span class="sidebar-icon">💸</span> Fund Transfer
+          </button>
+          <button class="sidebar-link" data-view="view-beneficiaries" onclick="switchView('view-beneficiaries')">
+            <span class="sidebar-icon">👥</span> Beneficiaries
+          </button>
+          <button class="sidebar-link" data-view="view-transactions" onclick="switchView('view-transactions')">
+            <span class="sidebar-icon">📜</span> Transactions
+          </button>
+          <button class="sidebar-link" data-view="view-billpay" onclick="switchView('view-billpay')">
+            <span class="sidebar-icon">⚡</span> Bill Payments
+          </button>
+          <button class="sidebar-link" data-view="view-cards" onclick="switchView('view-cards')">
+            <span class="sidebar-icon">🪪</span> Cards
+          </button>
+          <button class="sidebar-link" data-view="view-profile" onclick="switchView('view-profile')">
+            <span class="sidebar-icon">👤</span> Profile & Settings
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="sidebar-link link-logout" onclick="confirmLogout()">
+            <span class="sidebar-icon">🚪</span> Logout
+          </button>
+        </div>
+      </aside>
+
+      <!-- Page Content Views Container -->
+      <main class="content-area" id="contentArea">
+
+        <!-- ================= PAGE 1: WELCOME / LANDING PAGE ================= -->
+        <section id="view-landing" class="page-view">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <span class="hero-badge">✨ Next-Generation Digital Banking</span>
+              <h1>Banking Made Simple, Fast & Secure.</h1>
+              <p>Experience seamless transfers, instant bill payments, virtual card controls, and real-time financial tracking built with bank-grade security.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary-lg" onclick="switchView('view-login')">Access Demo Banking Portal</button>
+                <button class="btn btn-outline-lg" onclick="switchView('view-register')">Create New Account</button>
+              </div>
+            </div>
+            <div class="hero-graphic">
+              <div class="graphic-card card-primary">
+                <div class="card-chip"></div>
+                <div class="card-brand">Apex Platinum</div>
+                <div class="card-num">•••• •••• •••• 8842</div>
+                <div class="card-val">$24,850.00</div>
+              </div>
+              <div class="graphic-card card-secondary">
+                <div class="txn-row"><span>⚡ Instant Transfer</span><strong class="positive">+$1,200.00</strong></div>
+                <div class="txn-row"><span>🛍️ Online Merchant</span><strong class="negative">-$45.50</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Cards Grid -->
+          <div class="features-section">
+            <h2 class="section-title">Designed for Modern Financial Power</h2>
+            <div class="features-grid">
+              <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Secure Banking</h3>
+                <p>Protected by end-to-end 256-bit encryption, biometric auth simulation, and dynamic fraud prevention handlers.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Transfers</h3>
+                <p>Send and receive funds in real-time via IMPS, NEFT, RTGS, or zero-fee internal account transfers.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Bill Payments</h3>
+                <p>Pay electricity, mobile recharge, internet, water, and credit card bills instantly with automated digital receipts.</p>
+              </div>
+              <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>24/7 Priority Support</h3>
+                <p>Round-the-clock dedicated assistance and live financial monitoring for uninterrupted banking operations.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <footer class="landing-footer">
+            <div class="footer-cols">
+              <div>
+                <div class="brand-logo footer-logo">Apex<span>Bank</span></div>
+                <p>Demo Digital Banking System created for Software Quality Assurance, UI/UX Verification, and Test Automation.</p>
+              </div>
+              <div>
+                <h4>Services</h4>
+                <ul><li>Checking Accounts</li><li>Savings Accounts</li><li>Virtual Credit Cards</li><li>Investments</li></ul>
+              </div>
+              <div>
+                <h4>QA Resources</h4>
+                <ul>
+                  <li><a href="docs/Test_Plan.md" target="_blank">IEEE 829 Test Plan</a></li>
+                  <li><a href="docs/Test_Cases.md" target="_blank">57 Test Cases Suite</a></li>
+                  <li><a href="evidence/visual_evidence_dashboard.html" target="_blank">Evidence Dashboard</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>© 2026 ApexBank Demo Systems. Strictly for Testing & Portfolio Demonstration. No real funds involved.</p>
+            </div>
+          </footer>
+        </section>
+
+        <!-- ================= PAGE 2: LOGIN PAGE ================= -->
+        <section id="view-login" class="page-view hidden">
+          <div class="auth-center-container">
+            <div class="auth-box">
+              <div class="auth-title">
+                <h2>Welcome Back</h2>
+                <p>Log in to access your ApexBank dashboard</p>
+              </div>
+              <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <div class="form-group">
+                  <label for="loginEmail">Customer ID / Email Address</label>
+                  <input type="text" id="loginEmail" class="form-input" placeholder="e.g. demo@apexbank.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="loginPassword">Password</label>
+                  <div class="password-input-wrap">
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                    <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('loginPassword', this)">👁️</button>
+                  </div>
+                </div>
+                <div class="form-row-between">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="rememberMe"> Remember Customer ID
+                  </label>
+                  <a href="#" class="forgot-link" onclick="showForgotPasswordModal(); return false;">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary-lg btn-block" id="loginSubmitBtn">
+                  <span class="btn-text">Sign In to Account</span>
+                  <span class="btn-spinner hidden"></span>
+                </button>
+              </form>
+              <div class="auth-footer-text">
+                Don't have an account? <a href="#" onclick="switchView('view-register'); return false;">Register Now</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 3: REGISTRATION PAGE ================= -->
+        <section id="view-register" class="page-view hidden">
+          <div class="auth-center-container">
+            <div class="auth-box box-wide">
+              <div class="auth-title">
+                <h2>Create Your Banking Account</h2>
+                <p>Instant digital onboarding with ApexBank</p>
+              </div>
+              <form id="registerForm" onsubmit="handleRegisterSubmit(event)">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="regFullName">Full Name *</label>
+                    <input type="text" id="regFullName" class="form-input" placeholder="e.g. John Doe" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="regEmail">Email Address *</label>
+                    <input type="email" id="regEmail" class="form-input" placeholder="john.doe@example.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="regMobile">Mobile Number *</label>
+                    <input type="tel" id="regMobile" class="form-input" placeholder="+1 (555) 019-2834" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="regDob">Date of Birth *</label>
+                    <input type="date" id="regDob" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="regPassword">Password *</label>
+                    <div class="password-input-wrap">
+                      <input type="password" id="regPassword" class="form-input" placeholder="At least 8 chars" required>
+                      <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('regPassword', this)">👁️</button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password *</label>
+                    <div class="password-input-wrap">
+                      <input type="password" id="regConfirmPassword" class="form-input" placeholder="Re-enter password" required>
+                      <button type="button" class="pwd-toggle-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)">👁️</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group margin-top-sm">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="regTerms" required> I agree to the <a href="#" onclick="alert('Terms & Conditions accepted for Demo Account.'); return false;">Terms & Conditions</a> and Disclosure Policy.
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary-lg">Create Account</button>
+                  <button type="button" class="btn btn-outline-lg" onclick="switchView('view-login')">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 4: BANKING DASHBOARD ================= -->
+        <section id="view-dashboard" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Financial Dashboard</h1>
+              <p class="page-header-sub">Welcome back, <strong id="dashUserName">John Doe</strong>! Here is your real-time financial breakdown.</p>
+            </div>
+            <div class="header-action-buttons">
+              <button class="btn btn-primary-sm" onclick="switchView('view-transfer')">⚡ Quick Transfer</button>
+              <button class="btn btn-outline-sm" onclick="switchView('view-billpay')">⚡ Pay Bill</button>
+            </div>
+          </div>
+
+          <!-- 4 Metric Cards Grid -->
+          <div class="metrics-grid-4">
+            <div class="metric-card card-gradient-primary">
+              <div class="metric-icon">💰</div>
+              <div class="metric-meta">
+                <span class="metric-label">Total Net Balance</span>
+                <h2 class="metric-amount" id="dashTotalBalance">$24,850.00</h2>
+                <span class="metric-trend trend-up">▲ +4.2% this month</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon">🏦</div>
+              <div class="metric-meta">
+                <span class="metric-label">Savings Account (•••• 1357)</span>
+                <h2 class="metric-amount" id="dashSavingsBalance">$18,400.00</h2>
+                <span class="metric-sub-text">APY 4.15% Interest Rate</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon">💳</div>
+              <div class="metric-meta">
+                <span class="metric-label">Current Account (•••• 1234)</span>
+                <h2 class="metric-amount" id="dashCurrentBalance">$6,450.00</h2>
+                <span class="metric-sub-text">Primary Operating Account</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon">🪪</div>
+              <div class="metric-meta">
+                <span class="metric-label">Credit Card Balance</span>
+                <h2 class="metric-amount warning-text" id="dashCreditCardBalance">$1,250.00</h2>
+                <span class="metric-sub-text">Limit: $10,000.00 Available</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Section Grid -->
+          <div class="charts-grid-2">
+            <div class="chart-card">
+              <div class="card-title-wrap">
+                <h3>Income vs Expenses (Monthly)</h3>
+                <span class="badge badge-info">2026 YTD</span>
+              </div>
+              <div class="chart-container" id="barChartContainer">
+                <!-- Rendered dynamically by charts.js -->
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="card-title-wrap">
+                <h3>Monthly Spending Overview</h3>
+                <span class="badge badge-info">July Breakdown</span>
+              </div>
+              <div class="chart-container" id="pieChartContainer">
+                <!-- Rendered dynamically by charts.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions & Quick Transfer Layout -->
+          <div class="dashboard-bottom-grid">
+            <div class="card-block flex-2">
+              <div class="card-title-wrap">
+                <h3>Recent Transactions</h3>
+                <button class="btn btn-link" onclick="switchView('view-transactions')">View All →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Description</th>
+                      <th>Category</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashRecentTxnBody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card-block flex-1">
+              <h3>⚡ Quick Transfer</h3>
+              <form onsubmit="handleQuickTransferSubmit(event)">
+                <div class="form-group">
+                  <label>Select Beneficiary</label>
+                  <select id="quickBeneficiarySelect" class="form-select"></select>
+                </div>
+                <div class="form-group">
+                  <label>Amount ($)</label>
+                  <input type="number" id="quickAmount" class="form-input" placeholder="e.g. 250.00" required>
+                </div>
+                <button type="submit" class="btn btn-primary-sm btn-block">Send Money Now</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 5: MY ACCOUNTS PAGE ================= -->
+        <section id="view-accounts" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">My Banking Accounts</h1>
+              <p class="page-header-sub">Manage your active checking, savings, and deposit accounts</p>
+            </div>
+            <button class="btn btn-primary-sm" onclick="showOpenAccountModal()">+ Open New Account</button>
+          </div>
+
+          <div class="accounts-grid" id="myAccountsGridContainer">
+            <!-- Account Cards rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= PAGE 6: FUND TRANSFER PAGE ================= -->
+        <section id="view-transfer" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Fund Transfer Service</h1>
+              <p class="page-header-sub">Transfer money securely between your accounts or to registered beneficiaries</p>
+            </div>
+          </div>
+
+          <div class="transfer-wrapper card-block">
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+              <div class="step-item active" id="step1-indicator"><span>1</span> Transfer Details</div>
+              <div class="step-line"></div>
+              <div class="step-item" id="step2-indicator"><span>2</span> Review & OTP</div>
+              <div class="step-line"></div>
+              <div class="step-item" id="step3-indicator"><span>3</span> Receipt</div>
+            </div>
+
+            <!-- Step 1 Form -->
+            <form id="transferWizardForm" onsubmit="handleTransferWizardNext(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="xferFromAccount">From Source Account *</label>
+                  <select id="xferFromAccount" class="form-select" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="xferBeneficiary">Select Beneficiary *</label>
+                  <select id="xferBeneficiary" class="form-select" onchange="onBeneficiarySelectChange(this)" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="xferAccountNum">Account Number</label>
+                  <input type="text" id="xferAccountNum" class="form-input" placeholder="Select beneficiary first" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="xferTransferType">Transfer Mode *</label>
+                  <select id="xferTransferType" class="form-select">
+                    <option value="IMPS">IMPS (Instant 24x7 Payment)</option>
+                    <option value="NEFT">NEFT (National Electronic Transfer)</option>
+                    <option value="RTGS">RTGS (High Value Real Time)</option>
+                    <option value="INTERNAL">Internal ApexBank Transfer</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="xferAmount">Amount ($) *</label>
+                  <input type="number" step="0.01" id="xferAmount" class="form-input" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                  <label for="xferRemarks">Remarks / Reference</label>
+                  <input type="text" id="xferRemarks" class="form-input" placeholder="e.g. Monthly Rent Payment">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary-lg">Continue to Confirmation →</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 7: BENEFICIARIES MANAGEMENT ================= -->
+        <section id="view-beneficiaries" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Beneficiary Management</h1>
+              <p class="page-header-sub">Manage your registered payees and transfer limits</p>
+            </div>
+            <button class="btn btn-primary-sm" onclick="showAddBeneficiaryModal()">+ Add New Beneficiary</button>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="beneficiarySearch" class="form-input search-input" placeholder="🔍 Search beneficiary by name or bank..." oninput="filterBeneficiariesList()">
+          </div>
+
+          <div class="beneficiary-grid" id="beneficiariesGridContainer">
+            <!-- Beneficiary cards rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- ================= PAGE 8: TRANSACTIONS HISTORY ================= -->
+        <section id="view-transactions" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Transaction History & Statements</h1>
+              <p class="page-header-sub">View and download complete account audit statements</p>
+            </div>
+            <button class="btn btn-outline-sm" onclick="downloadStatementCSV()">📥 Download Statement (CSV)</button>
+          </div>
+
+          <!-- Advanced Filters -->
+          <div class="filter-card">
+            <div class="filter-grid">
+              <div class="form-group">
+                <label>Search Keyword</label>
+                <input type="text" id="txnSearchInput" class="form-input" placeholder="Search ID or description..." oninput="filterTransactionsList()">
+              </div>
+              <div class="form-group">
+                <label>Transaction Type</label>
+                <select id="txnTypeFilter" class="form-select" onchange="filterTransactionsList()">
+                  <option value="ALL">All Types</option>
+                  <option value="Credit">Credit (+)</option>
+                  <option value="Debit">Debit (-)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select id="txnStatusFilter" class="form-select" onchange="filterTransactionsList()">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Success">Success</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Failed">Failed</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-block">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Transaction ID</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="fullTxnTableBody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 9: BILL PAYMENTS ================= -->
+        <section id="view-billpay" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Utility & Bill Payments</h1>
+              <p class="page-header-sub">Pay electricity, mobile, internet, water, and credit card bills</p>
+            </div>
+          </div>
+
+          <!-- Biller Categories -->
+          <div class="biller-categories-grid">
+            <div class="biller-cat-card active" onclick="selectBillerCategory('Electricity', this)">
+              <div class="biller-icon">💡</div>
+              <h4>Electricity</h4>
+            </div>
+            <div class="biller-cat-card" onclick="selectBillerCategory('Mobile Recharge', this)">
+              <div class="biller-icon">📱</div>
+              <h4>Mobile Recharge</h4>
+            </div>
+            <div class="biller-cat-card" onclick="selectBillerCategory('Internet Broadband', this)">
+              <div class="biller-icon">🌐</div>
+              <h4>Internet Broadband</h4>
+            </div>
+            <div class="biller-cat-card" onclick="selectBillerCategory('Water Supply', this)">
+              <div class="biller-icon">💧</div>
+              <h4>Water Supply</h4>
+            </div>
+            <div class="biller-cat-card" onclick="selectBillerCategory('Credit Card Bill', this)">
+              <div class="biller-icon">💳</div>
+              <h4>Credit Card Bill</h4>
+            </div>
+          </div>
+
+          <div class="card-block card-narrow">
+            <h3 id="billerFormTitle">Pay Electricity Bill</h3>
+            <form id="billPayForm" onsubmit="handleBillPaySubmit(event)">
+              <div class="form-group">
+                <label for="billerSelect">Select Service Provider *</label>
+                <select id="billerSelect" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label for="billerConsumerNum">Consumer Account / Phone Number *</label>
+                <input type="text" id="billerConsumerNum" class="form-input" placeholder="e.g. 10984523" required>
+              </div>
+              <div class="form-group">
+                <label for="billPayAmount">Payment Amount ($) *</label>
+                <input type="number" step="0.01" id="billPayAmount" class="form-input" placeholder="75.50" required>
+              </div>
+              <div class="form-group">
+                <label for="billPaySourceAccount">Debit Source Account *</label>
+                <select id="billPaySourceAccount" class="form-select" required></select>
+              </div>
+              <button type="submit" class="btn btn-primary-lg btn-block">Execute Bill Payment</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 10: CARDS PAGE ================= -->
+        <section id="view-cards" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Virtual Cards & Controls</h1>
+              <p class="page-header-sub">Manage virtual debit/credit cards, freeze status, and spending limits</p>
+            </div>
+          </div>
+
+          <div class="cards-layout-grid">
+            <!-- Render Virtual Card Visuals -->
+            <div class="virtual-card-container">
+              <div class="virtual-card debit-card" id="cardVisual">
+                <div class="card-top">
+                  <span class="card-chip-icon">🪪</span>
+                  <span class="card-type-badge" id="cardTypeBadge">VISA DEBIT</span>
+                </div>
+                <div class="card-number-text" id="cardNumberDisplay">4532 •••• •••• 8842</div>
+                <div class="card-bottom">
+                  <div>
+                    <div class="card-label">CARD HOLDER</div>
+                    <div class="card-holder-name" id="cardHolderDisplay">JOHN DOE</div>
+                  </div>
+                  <div>
+                    <div class="card-label">EXPIRES / CVV</div>
+                    <div class="card-expiry-text">08/29 | <span id="cardCvvDisplay">•••</span></div>
+                  </div>
+                </div>
+              </div>
+              
+              <button class="btn btn-ghost-sm margin-top-sm" onclick="toggleCvvReveal()">👁️ Reveal / Hide CVV</button>
+            </div>
+
+            <!-- Card Controls Form -->
+            <div class="card-block">
+              <h3>Card Security Controls</h3>
+              <div class="control-row">
+                <div>
+                  <h4>Freeze / Unfreeze Card</h4>
+                  <p class="control-sub">Instantly lock card for all online and POS transactions</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="cardFreezeToggle" onchange="handleCardFreezeToggle(this)">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="control-row">
+                <div>
+                  <h4>Daily Spending Limit</h4>
+                  <p class="control-sub">Set maximum daily spending limit: <strong id="limitDisplayVal">$5,000.00</strong></p>
+                </div>
+              </div>
+              <input type="range" id="limitSlider" min="500" max="10000" step="500" value="5000" class="slider-input" oninput="updateLimitDisplay(this.value)">
+
+              <div class="card-txns-section margin-top-md">
+                <h4>Recent Card Transactions</h4>
+                <ul class="card-txn-list" id="cardTxnList">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= PAGE 11: PROFILE & SETTINGS ================= -->
+        <section id="view-profile" class="page-view hidden">
+          <div class="dashboard-header">
+            <div>
+              <h1 class="page-header-title">Profile & Settings</h1>
+              <p class="page-header-sub">Manage your personal information, security preferences, and alerts</p>
+            </div>
+          </div>
+
+          <div class="card-block">
+            <div class="settings-tabs">
+              <button class="tab-btn active" onclick="switchSettingsTab('tab-personal', this)">Personal Information</button>
+              <button class="tab-btn" onclick="switchSettingsTab('tab-security', this)">Security Settings</button>
+              <button class="tab-btn" onclick="switchSettingsTab('tab-notifications', this)">Notification Preferences</button>
+            </div>
+
+            <!-- Personal Info Tab -->
+            <div id="tab-personal" class="settings-panel active">
+              <form id="profileInfoForm" onsubmit="handleProfileInfoSubmit(event)">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="profFullName" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="profEmail" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="profMobile" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="profAddress" class="form-input" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary-sm margin-top-sm">Save Personal Profile</button>
+              </form>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="tab-security" class="settings-panel hidden">
+              <form id="changePasswordForm" onsubmit="handleChangePasswordSubmit(event)">
+                <div class="form-group card-narrow">
+                  <label>Current Password</label>
+                  <input type="password" id="currPassword" class="form-input" required>
+                </div>
+                <div class="form-group card-narrow">
+                  <label>New Password</label>
+                  <input type="password" id="newPassword" class="form-input" required>
+                </div>
+                <div class="form-group card-narrow">
+                  <label>Confirm New Password</label>
+                  <input type="password" id="confirmNewPassword" class="form-input" required>
+                </div>
+                <button type="submit" class="btn btn-primary-sm">Update Password</button>
+              </form>
+
+              <div class="control-row margin-top-md">
+                <div>
+                  <h4>Two-Factor Authentication (2FA)</h4>
+                  <p class="control-sub">Receive OTP SMS verification on login attempts</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="twoFactorToggle" checked onchange="showToast('2FA Preference Updated', 'info')">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div id="tab-notifications" class="settings-panel hidden">
+              <div class="control-row">
+                <div>
+                  <h4>Email Transaction Alerts</h4>
+                  <p class="control-sub">Get instant email notifications for all debits and credits</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked onchange="showToast('Email Alert Preferences Saved', 'info')">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div class="control-row">
+                <div>
+                  <h4>SMS Security Alerts</h4>
+                  <p class="control-sub">Get SMS alerts for login attempts and password changes</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked onchange="showToast('SMS Alert Preferences Saved', 'info')">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- PERSISTENT QA TEST HELPER FLOATING PANEL -->
+  <div class="qa-floating-panel" id="qaFloatingPanel">
+    <div class="qa-panel-header" onclick="toggleQaPanel()">
+      <span>⚡ QA Test Shortcuts (Positive & Negative)</span>
+      <span id="qaPanelToggleIcon">▲</span>
+    </div>
+    <div class="qa-panel-body hidden" id="qaPanelBody">
+      <div class="qa-btn-grid">
+        <button class="btn btn-qa" onclick="testValidLoginScenario()">✅ Scenario 1: Valid Login (demo@apexbank.com)</button>
+        <button class="btn btn-qa" onclick="testInvalidPasswordScenario()">❌ Scenario 2: Invalid Password Error</button>
+        <button class="btn btn-qa" onclick="testEmptyFieldsScenario()">⚠️ Scenario 3: Empty Fields Validation</button>
+        <button class="btn btn-qa" onclick="testOverdraftTransferScenario()">🔴 Scenario 4: Insufficient Balance Transfer</button>
+        <button class="btn btn-qa" onclick="testFailedTransactionScenario()">💥 Scenario 5: Failed Transaction Error</button>
+        <button class="btn btn-qa" onclick="testSessionTimeoutScenario()">⏱️ Scenario 6: Session Timeout Modal</button>
+        <button class="btn btn-qa" onclick="toggleTheme()">🌗 Toggle Light/Dark Mode Theme</button>
+        <a href="evidence/visual_evidence_dashboard.html" target="_blank" class="qa-report-link">📊 Open QA Test Execution Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app/charts.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>
