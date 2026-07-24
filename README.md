@@ -191,3 +191,5 @@ To view an interactive visual dashboard of test execution metrics, terminal play
 ## 🛡 Safety & Compliance Disclaimer
 
 This software testing project utilizes **ONLY** public demo retail banking systems ([ParaBank](https://parabank.parasoft.com)) and mock/synthetic data. No real banking credentials, real customer financial details, or actual monetary transactions were used at any stage of testing.
+
+BY KRISHNAM NAMITHAA
